@@ -1,0 +1,22 @@
+<h1>Doctor Details {{ doctor.id }}</h1>
+
+<p>Username: {{ doctor.username }}</p>
+<p>Email: {{ doctor.email }}</p>
+
+<h2>Appointments:</h2>
+
+<ol>
+    {% for app in liste %}
+        <li>
+            {{ app.appointment_date }} -
+            {{ app.patient.username }} -
+            {{ app.patient.email }}
+            {% if app.description %} - {{ app.description }}{% endif %}
+            {% if app.duration %} - {{ app.duration }}{% endif %}
+            - {{ app.status }}
+            - {{ app.reason }}
+        </li>
+    {% empty %}
+        <li>Aucun rendez-vous trouvé</li>
+    {% endfor %}
+</ol>

@@ -1,0 +1,9 @@
+<h1>Formulaire d'ajout d'un nouveau docteur</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form }}
+
+    <button type="submit">Ajouter</button>
+</form>
